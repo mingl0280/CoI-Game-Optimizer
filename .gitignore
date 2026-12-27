@@ -1,0 +1,16 @@
+/build/
+/dist/
+**/bin/
+**/obj/
+.vs/
+.vscode/
+__pycache__/
+*.user
+*.suo
+*.dll
+*.pdb
+*.zip
+*.log
+*.exe
+*.save
+*.bak
