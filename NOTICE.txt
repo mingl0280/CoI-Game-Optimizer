@@ -1,0 +1,23 @@
+Sim Optimizer 0.1.0
+Copyright (c) 2026 CoISimLab
+
+The included MITNC-1.0 license applies only to CoISimLab's original work.
+It excludes all MaFi Games materials, including game code, references to
+game code, game assets and modified assets. It also excludes Harmony,
+other third-party code and trademarks. Those rights remain with their
+respective owners.
+
+This Mod includes short excerpts or references to Captain of Industry Game Code. Any such Game Code is © MaFi Games and is used only under the Captain of Industry Modding Policy.
+
+This unofficial mod is distributed free of charge for non-commercial use
+with a lawfully obtained, unmodified copy of Captain of Industry. It is
+not endorsed by MaFi Games. The game's Modding Policy applies, including
+the Hub provisions when distributed through the Hub.
+https://coigame.com/Legal/Modding-Policy
+
+0Harmony.dll is Lib.Harmony 2.4.3, copyright (c) 2017 Andreas Pardeike.
+See Harmony-LICENSE.txt for its MIT license.
+https://github.com/pardeike/Harmony
+
+The game, its assemblies, ATD, Cheat++ and Auto Forestry Designations
+are not included. The latter three mods are optional.
