@@ -1,0 +1,20 @@
+{
+  "id": "CoISimProfiler",
+  "version": "0.1.0",
+  "display_name": "Sim Optimizer",
+  "description_short": "Simulation optimizations for large factories on Windows x64. Requires game 0.8.9 build 640. No other mods required.",
+  "description_long": "Batches work across machines, conveyors, power distribution and vehicles. Keeps vehicle positions and factory animations updating on each display refresh at 3x. Uses Harmony and two native Windows x64 libraries. This beta targets build 640 only. Back up your save before testing. Restart the game fully when updating.",
+  "authors": [
+    "CoISimLab"
+  ],
+  "min_game_version": "0.8.9",
+  "primary_dlls": [
+    "0Harmony.dll",
+    "CoISimProfiler.dll"
+  ],
+  "primary_mod_class_name": "ProfilerMod",
+  "non_locking_dll_load": true,
+  "can_add_to_saved_game": true,
+  "can_remove_from_saved_game": true,
+  "mod_dependencies": []
+}

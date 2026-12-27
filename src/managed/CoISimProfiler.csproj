@@ -1,0 +1,233 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <Version>0.1.0</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <GameLib>$(CAPTAIN_INDUSTRY_MANAGED_PATH)</GameLib>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Mafi" HintPath="$(GameLib)/Mafi.dll" Private="false" />
+    <Reference Include="Mafi.Core" HintPath="$(GameLib)/Mafi.Core.dll" Private="false" />
+    <Reference Include="Mafi.Unity" HintPath="$(GameLib)/Mafi.Unity.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(GameLib)/UnityEngine.CoreModule.dll" Private="false" />
+    <PackageReference Include="Lib.Harmony" Version="2.4.3" />
+  </ItemGroup>
+  <Target Name="CheckGamePath" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(GameLib)/Mafi.Core.dll')" Text="Set CAPTAIN_INDUSTRY_MANAGED_PATH to the installed game's Managed directory." />
+  </Target>
+  <ItemGroup>
+    <Compile Include="Profiler/AtdBuild.cs" />
+    <Compile Include="Profiler/BatchOpt.cs" />
+    <Compile Include="Profiler/BeltFast.cs" />
+    <Compile Include="Profiler/BeltVisual.cs" />
+    <Compile Include="Profiler/CellOpt.cs" />
+    <Compile Include="Profiler/ConveyorCore.cs" />
+    <Compile Include="Profiler/DispatchOpt.cs" />
+    <Compile Include="Profiler/DriveOpt.cs" />
+    <Compile Include="Profiler/FactoryDrive.cs" />
+    <Compile Include="Profiler/FastPath.cs" />
+    <Compile Include="Profiler/FleetCore.cs" />
+    <Compile Include="Profiler/FleetCoreKernel.cs" />
+    <Compile Include="Profiler/FleetFast.cs" />
+    <Compile Include="Profiler/FleetIndex.cs" />
+    <Compile Include="Profiler/FlowOpt.cs" />
+    <Compile Include="Profiler/Flux.cs" />
+    <Compile Include="Profiler/FluxCircuit.cs" />
+    <Compile Include="Profiler/FluxCommit.cs" />
+    <Compile Include="Profiler/FluxHooks.cs" />
+    <Compile Include="Profiler/FluxHot.cs" />
+    <Compile Include="Profiler/FluxRoster.cs" />
+    <Compile Include="Profiler/FluxSnapshot.cs" />
+    <Compile Include="Profiler/FluxStream.cs" />
+    <Compile Include="Profiler/Foundry.cs" />
+    <Compile Include="Profiler/HubCore.cs" />
+    <Compile Include="Profiler/InlineAccess.cs" />
+    <Compile Include="Profiler/IResidentLane.cs" />
+    <Compile Include="Profiler/LiveSession.cs" />
+    <Compile Include="Profiler/LookAhead.cs" />
+    <Compile Include="Profiler/MachineOpt.cs" />
+    <Compile Include="Profiler/MachineRefusals.cs" />
+    <Compile Include="Profiler/MineOpt.cs" />
+    <Compile Include="Profiler/ModCompatibility.cs" />
+    <Compile Include="Profiler/Plant.cs" />
+    <Compile Include="Profiler/PortFast.cs" />
+    <Compile Include="Profiler/ProfilerMod.cs" />
+    <Compile Include="Profiler/ReceiverOpt.cs" />
+    <Compile Include="Profiler/ResidentLibrary.cs" />
+    <Compile Include="Profiler/ResidentPorts.cs" />
+    <Compile Include="Profiler/RoadOpt.cs" />
+    <Compile Include="Profiler/RockAreas.cs" />
+    <Compile Include="Profiler/RockClaims.cs" />
+    <Compile Include="Profiler/RockFlow.cs" />
+    <Compile Include="Profiler/RockNative.cs" />
+    <Compile Include="Profiler/RouteFast.cs" />
+    <Compile Include="Profiler/TowerIndex.cs" />
+    <Compile Include="Profiler/TrackFast.cs" />
+    <Compile Include="Profiler/UnifiedMachineInput.cs" />
+    <Compile Include="Profiler/VehicleOpt.cs" />
+    <Compile Include="Profiler/WaveEndpoints.cs" />
+    <Compile Include="Profiler/WaveExperiment.cs" />
+    <Compile Include="Profiler/WaveFactory.cs" />
+    <Compile Include="Profiler/WaveGrid.cs" />
+    <Compile Include="Profiler/WaveMotion.cs" />
+    <Compile Include="Profiler/WaveMotionCheckpoint.cs" />
+    <Compile Include="Profiler/WaveMotionController.cs" />
+    <Compile Include="Profiler/WaveMotionTracks.cs" />
+    <Compile Include="Profiler/WavePulse.cs" />
+    <Compile Include="Profiler/WorldView.cs" />
+    <Compile Include="Profiler/WorldViewDetail.cs" />
+    <Compile Include="Profiler/WorldViewFrame.cs" />
+    <Compile Include="Profiler/WorldViewJobs.cs" />
+    <Compile Include="Profiler/WorldViewOverlap.cs" />
+    <Compile Include="FluxTests/OrderedCursor.cs" />
+    <Compile Include="FluxTests/Flight.cs" />
+    <Compile Include="WaveMotionTests/MineDispatch.cs" />
+    <Compile Include="WorldViewTests/NeighborIndex.cs" />
+    <Compile Include="FluxInline/FluxInline.cs" />
+    <Compile Include="WaveMotionTests/FleetRoads.cs" />
+    <Compile Include="WaveMotionTests/FleetParking.cs" />
+    <Compile Include="WaveMotionTests/FleetRoute.cs" />
+    <Compile Include="WaveMotionTests/FleetLedger.cs" />
+    <Compile Include="WorldViewBatch/SurfaceAtlas.cs" />
+    <Compile Include="WorldViewBatch/LedgerSweep.cs" />
+    <Compile Include="WorldViewBatch/BalanceSlice.cs" />
+    <Compile Include="WorldViewBatch/FrameFence.cs" />
+    <Compile Include="FluxInline/FluxDocks.cs" />
+    <Compile Include="Exchange/Exchange.cs" />
+    <Compile Include="FluxIslands/InlineGroups.cs" />
+    <Compile Include="WaveMotionTests/FleetFinal.cs" />
+    <Compile Include="WorldViewBatch/LayerSweep.cs" />
+    <Compile Include="WorldViewBatch/SurfaceBlocks.cs" />
+    <Compile Include="Exchange/DeviceGates.cs" />
+    <Compile Include="WaveMotionTests/FleetStamp.cs" />
+    <Compile Include="WaveMotionTests/FleetThrough.cs" />
+    <Compile Include="WorldViewBatch/DfsStrip.cs" />
+    <Compile Include="WorldViewBatch/DailyStripes.cs" />
+    <Compile Include="WaveMotionTests/MineFrontier.cs" />
+    <Compile Include="WorldViewBatch/MaterialIndex.cs" />
+    <Compile Include="FluxPinned/FluxPinned.cs" />
+    <Compile Include="Exchange/Mill.cs" />
+    <Compile Include="WaveMotionTests/MineRank.cs" />
+    <Compile Include="WaveMotionTests/FleetDrill.cs" />
+    <Compile Include="WorldViewBatch/PathGate.cs" />
+    <Compile Include="WorldViewBatch/GridCommit.cs" />
+    <Compile Include="WaveMotionTests/FleetBoard.cs" />
+    <Compile Include="WorldViewBatch/ServiceLanes.cs" />
+    <Compile Include="FluxPass/Turn.cs" />
+    <Compile Include="FluxPass/Ports.cs" />
+    <Compile Include="WaveMotionTests/FleetRay.cs" />
+    <Compile Include="WaveMotionTests/FleetTread.cs" />
+    <Compile Include="WorldViewBatch/LayerNative.cs" />
+    <Compile Include="WorldViewBatch/PathSlice.cs" />
+    <Compile Include="WorldViewBatch/PathAccess.cs" />
+    <Compile Include="Exchange/MillActive.cs" />
+    <Compile Include="FluxSignal/Signal.cs" />
+    <Compile Include="WorldViewBatch/DeviceSchedule.cs" />
+    <Compile Include="FluxGrow/Grow.cs" />
+    <Compile Include="WorldViewBatch/DeviceDoors.cs" />
+    <Compile Include="WorldViewBatch/HeightServices.cs" />
+    <Compile Include="FleetMotor/FleetHold.cs" />
+    <Compile Include="FleetMotor/HoldLines.cs" />
+    <Compile Include="FluxAtlas/Atlas.cs" />
+    <Compile Include="WorldViewBatch/HeightSlices.cs" />
+    <Compile Include="FluxCurrent/Current.cs" />
+    <Compile Include="WorldViewBatch/LayerCycle.cs" />
+    <Compile Include="FleetMotor/FleetStencil.cs" />
+    <Compile Include="FleetMotor/FleetReceipt.cs" />
+    <Compile Include="FluxPass/Valve.cs" />
+    <Compile Include="FluxOrbit/Orbit.cs" />
+    <Compile Include="FleetMotor/FleetAnchor.cs" />
+    <Compile Include="FluxVault/Vault.cs" />
+    <Compile Include="FluxVault/VaultDocks.cs" />
+    <Compile Include="Exchange/MillBook.cs" />
+    <Compile Include="Exchange/MillShore.cs" />
+    <Compile Include="FluxVault/VaultNetwork.cs" />
+    <Compile Include="FluxVault/VaultQueue.cs" />
+    <Compile Include="SimBatch/DustRange.cs" />
+    <Compile Include="SimBatch/FlowWindow.cs" />
+    <Compile Include="SimBatch/PathRun.cs" />
+    <Compile Include="SimBatch/YardPage.cs" />
+    <Compile Include="SimBatch/TileAtlas.cs" />
+    <Compile Include="SimBatch/AreaPage.cs" />
+    <Compile Include="SimBatch/ShipLanes.cs" />
+    <Compile Include="SimBatch/Uphill.cs" />
+    <Compile Include="WorldViewBatch/ClearanceSlab.cs" />
+    <Compile Include="FleetMotor/Canopy.cs" />
+    <Compile Include="FleetMotor/FleetRidge.cs" />
+    <Compile Include="FleetRegistry/FleetPairs.cs" />
+    <Compile Include="FleetMotor/ForestClaims.cs" />
+    <Compile Include="WorldViewBatch/GridFold.cs" />
+    <Compile Include="FluxRunway/Runway.cs" />
+    <Compile Include="FleetMotor/Convoy.cs" />
+    <Compile Include="FleetMotor/ConvoyControl.cs" />
+    <Compile Include="FleetMotor/ConvoyPilot.cs" />
+    <Compile Include="FleetMotor/FleetDuplex.cs" />
+    <Compile Include="FleetMotor/DuplexCells.cs" />
+    <Compile Include="FleetMotor/FleetMotor.cs" />
+    <Compile Include="FleetMotor/FleetMotorHooks.cs" />
+    <Compile Include="FleetMotor/FleetMotorSwitch.cs" />
+    <Compile Include="FleetMotor/FleetSegments.cs" />
+    <Compile Include="WaveMotionTests/FleetTraffic.cs" />
+    <Compile Include="WaveMotionTests/FleetSpan.cs" />
+    <Compile Include="WaveMotionTests/FleetRoadIndex.cs" />
+    <Compile Include="FluxIslands/InlineRibbon.cs" />
+    <Compile Include="FluxIslands/RibbonSplit.cs" />
+    <Compile Include="WaveMotionTests/FleetWorld.cs" />
+    <Compile Include="WaveMotionTests/FleetConnections.cs" />
+    <Compile Include="WaveMotionTests/FleetTrace.cs" />
+    <Compile Include="WaveMotionTests/MineGround.cs" />
+    <Compile Include="WorldViewBatch/GridRead.cs" />
+    <Compile Include="WorldViewBatch/LayerScatter.cs" />
+    <Compile Include="WorldViewBatch/MatchBands.cs" />
+    <Compile Include="WaveMotionTests/FleetLocality.cs" />
+    <Compile Include="WorldViewBatch/CartMirror.cs" />
+    <Compile Include="WorldViewBatch/SlotRetain.cs" />
+    <Compile Include="WaveMotionTests/FleetSlice.cs" />
+    <Compile Include="FluxIslands/InlineKernel.cs" />
+    <Compile Include="WorldViewBatch/ConnectivityWave.cs" />
+    <Compile Include="WaveMotionTests/FleetOwner.cs" />
+    <Compile Include="FluxIslands/Islands.cs" />
+    <Compile Include="FluxIslands/IslandDoors.cs" />
+    <Compile Include="WaveMotionTests/FleetCarrier.cs" />
+    <Compile Include="WaveMotionTests/FleetBerth.cs" />
+    <Compile Include="WaveMotionTests/FleetReadAhead.cs" />
+    <Compile Include="WorldViewBatch/PathStrip.cs" />
+    <Compile Include="WorldViewBatch/MaterialScatter.cs" />
+    <Compile Include="WorldViewBatch/CartSnapshot.cs" />
+    <Compile Include="WorldViewBatch/TerrainBurst.cs" />
+    <Compile Include="WaveMotionTests/FleetRelay.cs" />
+    <Compile Include="FluxRange/FluxRange.cs" />
+    <Compile Include="FluxStorage/StoragePlan.cs" />
+    <Compile Include="WorldViewTests/EndCompact.cs" />
+    <Compile Include="WaveMotionTests/FleetStride.cs" />
+    <Compile Include="WaveMotionTests/FleetStrips.cs" />
+    <Compile Include="WorldViewTests/DeferredDisplay.cs" />
+    <Compile Include="WorldViewTests/DeferredDisplayAxles.cs" />
+    <Compile Include="WorldViewTests/DeferredDisplayVisuals.cs" />
+    <Compile Include="WaveMotionTests/CurrentFleet.cs" />
+    <Compile Include="WaveMotionTests/FleetBridge.cs" />
+    <Compile Include="WaveMotionTests/FleetPipeline.cs" />
+    <Compile Include="WaveMotionTests/FleetPatchGuard.cs" />
+    <Compile Include="WorldViewTests/ServiceGrid.cs" />
+    <Compile Include="FluxResident/FluxResident.cs" />
+    <Compile Include="WorldViewTests/DailyLedger.cs" />
+    <Compile Include="WorldViewTests/MaterialWave.cs" />
+    <Compile Include="WorldViewTests/GraphWave.cs" />
+    <Compile Include="WaveMotionTests/FleetCorridor.cs" />
+    <Compile Include="FluxDevices/FluxDevices.cs" />
+    <Compile Include="FluxDevices/LiftScheduler.cs" />
+    <Compile Include="WorldViewTests/FrameCoalescing.cs" />
+    <Compile Include="WorldViewTests/ServiceSpan.cs" />
+    <Compile Include="WaveMotionTests/FleetDispatch.cs" />
+    <Compile Include="WaveMotionTests/FleetJobs.cs" />
+    <Compile Include="WaveMotionTests/FleetPacked.cs" />
+    <Compile Include="LiveSmoke/ReleasePaths.cs" />
+  </ItemGroup>
+</Project>
