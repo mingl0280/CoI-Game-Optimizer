@@ -6,9 +6,23 @@
 
 [简体中文](README.zh-CN.md) · [Build and test](BUILDING.md) · [Release notes](CHANGELOG.md)
 
-Sim Optimizer reduces repeated simulation work in large factories. It batches machine updates, coordinates power and product transfers, and reuses transport state across ticks. The vehicle optimizations keep the game's pathfinding order and search budget. At 3× speed the mod still refreshes vehicle positions and factory animations on each display update.
+Sim Optimizer helps large factories keep up with the selected simulation speed. It reuses work across ticks and splits independent calculations across CPU cores. The benefit depends on which parts of your factory take the most time.
 
-The effect depends on the factory and the hardware. The mod targets simulation time. It cannot guarantee a specific frame rate or tick time.
+## What gets optimized
+
+| System | What changes |
+| --- | --- |
+| Machines | Machines running the same recipe or waiting in the same state take a shorter update path. The mod checks live inputs, power and computing requirements before advancing production. |
+| Conveyors and junctions | The mod keeps transport state in memory across ticks and skips repeated work on idle sections. It rechecks blocked destinations so a slot freed earlier in the same tick can accept cargo. |
+| Product transfers | Native code handles common transfers between transport lines, machines, storage buildings and lifts. The game still handles partial transfers and special callbacks. |
+| Electricity | On supported grids with at least 2,048 consumers, up to four workers collect power demand in parallel. The simulation then allocates power in the original order. |
+| Maintenance | The mod calculates identical daily charges in groups while preserving the priority order of maintenance providers. |
+| Trucks and excavators | Stationary vehicles take a shorter update path while idle, queued or waiting at a dock. Moving vehicles can reuse route geometry while checking current terrain conditions. |
+| Mining and terrain | Mine towers skip fully mined designations when looking for work. Terrain updates avoid redundant clearance and height checks on empty tiles. |
+
+**Vehicle pathfinding.** The mod batches consecutive steps within each A\* search and uses a more compact priority queue. Workers can clear search data in parallel afterward. Route requests still run in the game's original order with the same search budget, so a large queue of vehicles can still slow the simulation.
+
+**At 3× speed**, the game can run more simulation steps between display updates. Workers prepare transport movement and animation data in parallel. Vehicle positions and factory animations still refresh on every display update. Faster simulation does not guarantee higher FPS, especially if the camera already stutters while paused.
 
 ## Install
 
